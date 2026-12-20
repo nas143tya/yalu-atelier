@@ -173,11 +173,11 @@ function home() {
       </div>
       ${cards([10, 11, 15], [7, 8, 9])}
     </section>
-    <section class="split wide">
+    <section class="split wide stages">
       <img src="assets/10.webp" alt="Невеста в лучах света" loading="lazy" />
       <div>
         <h2>От замысла<br /><i>до монтажа</i></h2>
-        ${accordion([4, 9, 14, 19].map((i) => [steps[i], steps[i + 1]]))}${link("process", "Весь процесс")}
+        ${accordion([4, 9, 14, 19].map((i) => [steps[i], i === 4 ? h[40] : steps[i + 1]]))}${link("process", "Весь процесс")}
       </div>
     </section>
     <section class="columns">
@@ -193,9 +193,15 @@ function home() {
     </section>
     <section>
       <h2>Что <i>говорят</i> о нас</h2>
-      <div class="review">
-        ${img(14, "Жених и невеста")}
-        <blockquote>${h[85]}<small>Невеста　/　Свадьба</small></blockquote>
+      <div class="reviews">
+        ${[85, 89, 93].map(
+          (j, i) =>
+            html`<figure>
+              ${img(14 + i, ["Жених и невеста", "Команда готовит декорации", "Модель у окна среди цветов"][i])}
+              <blockquote>${h[j]}</blockquote>
+              <figcaption>${h[j + 1]}<small>${h[j + 2]}</small></figcaption>
+            </figure>`,
+        )}
       </div>
     </section>
     <section class="split">

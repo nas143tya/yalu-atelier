@@ -46,7 +46,7 @@ body {
   color: #251f19;
   background: #faf9f5;
   font:
-    clamp(15px, 1.35vw, 26px)/1.38 Inter,
+    clamp(15px, min(1.35vw, 25.92px), 26px)/1.38 Inter,
     sans-serif;
   --gap: min(1.25vw, 24px);
   --edge: 5.21%;
@@ -92,16 +92,16 @@ h1,
 h2,
 h3,
 summary {
-  font: 400 clamp(44px, 6.15vw, 118px)/0.99 var(--serif);
+  font: 400 clamp(44px, min(6.15vw, 118.08px), 118px)/0.99 var(--serif);
   letter-spacing: -0.055em;
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(50px, 6.6vw, 128px);
+  font-size: clamp(50px, min(6.6vw, 126.72px), 128px);
 }
 h3,
 summary {
-  font-size: clamp(28px, 2.5vw, 48px);
+  font-size: clamp(28px, min(2.5vw, 48px), 48px);
   line-height: 1.04;
   letter-spacing: -0.04em;
 }
@@ -121,7 +121,7 @@ h2 + h3,
 p + h3,
 small + h1,
 small + h2 {
-  margin-top: 3vw;
+  margin-top: min(3vw, 57.6px);
 }
 .skip {
   position: fixed;
@@ -138,7 +138,7 @@ header {
   display: grid;
   align-items: center;
   padding: 0 var(--edge);
-  margin-bottom: 3.3vw;
+  margin-bottom: min(3.3vw, 63.36px);
   z-index: 3;
 }
 nav {
@@ -148,7 +148,7 @@ nav {
 }
 header nav a:nth-child(6) {
   margin-left: auto;
-  margin-right: 1.5vw;
+  margin-right: min(1.5vw, 28.8px);
 }
 header .logo {
   position: absolute;
@@ -195,7 +195,7 @@ header .logo {
 }
 .intro {
   text-align: center;
-  padding: 7.8vw 0 3.2vw;
+  padding: min(7.8vw, 149.76px) 0 min(3.2vw, 61.44px);
 }
 .intro h1 {
   font-size: min(4.5vw, 86px);
@@ -214,7 +214,7 @@ header .logo {
   position: relative;
   width: 52.86%;
   display: block;
-  margin: 3vw auto 1.3vw;
+  margin: min(3vw, 57.6px) auto min(1.3vw, 24.96px);
 }
 #slide img {
   aspect-ratio: 50/57;
@@ -244,14 +244,12 @@ section + section {
 .four,
 .triptych,
 .tiles,
-.cards,
-.review {
+.cards {
   display: grid;
   gap: var(--gap);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.split,
-.review {
+.split {
   gap: 9%;
   align-items: center;
 }
@@ -262,7 +260,7 @@ section + section {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 3vw;
+  gap: min(3vw, 57.6px);
 }
 .split.wide {
   grid-template-columns: 48.75% 1fr;
@@ -273,7 +271,7 @@ section + section {
 }
 .split.wide > img {
   height: 100%;
-  min-height: 55vw;
+  min-height: min(55vw, 1056px);
   max-height: 1200px;
   aspect-ratio: 0.85;
 }
@@ -292,10 +290,9 @@ section + section {
 }
 .duo,
 .title + *,
-.review,
 .split + .triptych,
 h2 + img {
-  margin-top: 4.7vw;
+  margin-top: min(4.7vw, 90.24px);
 }
 .title {
   display: flex;
@@ -324,7 +321,7 @@ h3 + p {
 }
 .cards {
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  row-gap: 5vw;
+  row-gap: min(5vw, 96px);
 }
 .cards a {
   grid-column: span 3;
@@ -343,7 +340,7 @@ blockquote small {
   margin-top: 1em;
 }
 .accordion {
-  margin-top: 5vw;
+  margin-top: min(5vw, 96px);
 }
 summary {
   cursor: pointer;
@@ -367,7 +364,7 @@ details p {
   gap: 7%;
 }
 .columns h1 {
-  font-size: clamp(42px, 5.55vw, 110px);
+  font-size: clamp(42px, min(5.55vw, 106.56px), 110px);
 }
 .rows {
   display: grid;
@@ -383,7 +380,7 @@ details p {
   position: relative;
   overflow: hidden;
   height: 100%;
-  min-height: 9.2vw;
+  min-height: min(9.2vw, 176.64px);
 }
 .slice img {
   position: absolute;
@@ -392,20 +389,7 @@ details p {
 .rows p {
   font-size: 0.9em;
 }
-.review img {
-  aspect-ratio: 1.25;
-}
-.review blockquote {
-  position: relative;
-  max-width: 34ch;
-}
-.review blockquote:before {
-  content: "“";
-  position: absolute;
-  right: 104%;
-  top: -0.13em;
-  font: 3em var(--serif);
-}
+
 .photos {
   grid-template-columns: 23% 1fr;
   grid-template-rows: repeat(3, 1fr);
@@ -429,7 +413,7 @@ details p {
   aspect-ratio: 0.65;
 }
 .triptych h2 {
-  font-size: 4.8vw;
+  font-size: min(4.8vw, 92.16px);
 }
 .triptych.wide img:last-child {
   height: 76%;
@@ -446,7 +430,9 @@ details p {
 }
 .tiles.full {
   grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: 24vw 17vw 24vw 24vw;
+  grid-template-rows:
+    min(24vw, 460.8px) min(17vw, 326.4px) min(24vw, 460.8px)
+    min(24vw, 460.8px);
 }
 .full img {
   grid-column: span 5;
@@ -508,7 +494,7 @@ details p {
   color: #932b12;
 }
 footer {
-  margin: 8vw var(--edge) 0;
+  margin: min(8vw, 153.6px) var(--edge) 0;
   overflow: hidden;
 }
 footer nav {
@@ -520,10 +506,10 @@ footer nav {
   grid-template-columns: 1fr 39% 1fr;
   align-items: end;
   font-size: 0.9em;
-  margin-top: 4vw;
+  margin-top: min(4vw, 76.8px);
 }
 .foot > *:not(.logo) {
-  padding-bottom: 2vw;
+  padding-bottom: min(2vw, 38.4px);
 }
 .foot small {
   text-align: right;
@@ -617,8 +603,7 @@ footer nav {
   .hero,
   .split,
   .split.wide,
-  .columns,
-  .review {
+  .columns {
     grid-template-columns: 100%;
     gap: 32px;
   }
@@ -715,9 +700,7 @@ footer nav {
   .rows p {
     font-size: 14px;
   }
-  .review blockquote {
-    margin-left: 28px;
-  }
+
   .triptych:not(.wide) {
     grid-template-columns: 1fr 1fr;
   }
@@ -744,7 +727,6 @@ footer nav {
   }
   .duo,
   .title + *,
-  .review,
   .split + .triptych,
   h2 + img,
   h2 + h3,
@@ -800,5 +782,367 @@ img[src$="logo.svg"] {
   .index header {
     left: auto;
     transform: none;
+  }
+}
+/* One bounded layout grid for the whole site. */
+:where(section, header, footer, section div, section a) > * {
+  min-width: 0;
+}
+main,
+footer {
+  overflow-wrap: break-word;
+}
+.logo img {
+  aspect-ratio: 974/256;
+  object-fit: contain;
+}
+.foot .logo {
+  margin-top: 0;
+}
+p {
+  max-width: min(36ch, 100%);
+}
+.spread p {
+  max-width: 33ch;
+}
+.columns .spread p {
+  max-width: 31ch;
+}
+.photos {
+  width: 100%;
+  align-self: center;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+.photos img,
+.tiles.full img {
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+}
+.cards a {
+  min-width: 0;
+}
+.cards h3 {
+  text-wrap: initial;
+}
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: min(6.25vw, 120px);
+}
+.reviews figure {
+  margin: 0;
+}
+.reviews img {
+  aspect-ratio: 557/496;
+}
+.reviews blockquote {
+  position: relative;
+  margin: 10% 9% 0 11.5%;
+  line-height: 1.35;
+}
+.reviews blockquote::before {
+  content: "“";
+  position: absolute;
+  right: 104%;
+  top: -0.13em;
+  font: 4.7em/1 var(--serif);
+}
+.reviews figcaption {
+  margin: 1.95em 0 0 11.5%;
+  font-size: max(14px, 0.846em);
+}
+.reviews small {
+  display: block;
+  margin-top: 0.55em;
+  font-size: max(13px, 0.9em);
+  color: #68645f;
+}
+@media (min-width: 801px) {
+  .hero {
+    height: min(100svh, 57.3vw, 1100px);
+    min-height: 430px;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .intro {
+    padding: 0;
+    display: grid;
+    grid-template-rows: 18fr 4fr 52fr 2fr 9fr;
+    justify-items: center;
+    align-items: center;
+    align-content: center;
+    min-height: 0;
+    margin-top: min(7.65vw, 13.4svh, 147px);
+    margin-bottom: min(1vw, 18px);
+  }
+  .intro h1 {
+    font-size: min(4.6vw, 8svh, 88px);
+    line-height: 1.03;
+  }
+  #slide {
+    grid-row: 3;
+    width: auto;
+    height: 100%;
+    aspect-ratio: 50/57;
+    max-width: 53%;
+    margin: 0;
+  }
+  #slide img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+  #slide span {
+    font-size: clamp(11px, min(1vw, 1.9svh), 19px);
+  }
+  .tags {
+    grid-row: 5;
+    width: min(76%, 65svh);
+    font-size: clamp(12px, min(1.05vw, 1.95svh), 20px);
+    gap: 0.3em 1.8em;
+    line-height: 1.25;
+  }
+  .index header {
+    height: min(7.3vw, 13svh, 140px);
+  }
+  .intro > * {
+    min-height: 0;
+  }
+  .index .cards {
+    grid-template-columns: 796fr 438fr 438fr;
+    transition: grid-template-columns 0.65s cubic-bezier(0.22, 0.7, 0.25, 1);
+  }
+  .index .cards a:nth-child(n) {
+    grid-column: auto;
+  }
+  .index .cards a {
+    min-height: min(44vw, 845px);
+  }
+  .index .cards:has(a:nth-child(2):focus-visible) {
+    grid-template-columns: 438fr 796fr 438fr;
+  }
+  .index .cards:has(a:nth-child(3):focus-visible) {
+    grid-template-columns: 438fr 438fr 796fr;
+  }
+  .stages .accordion {
+    min-height: max(20em, 360px);
+    margin-top: min(4.5vw, 86px);
+  }
+  .stages .link {
+    margin-top: 1.2em;
+  }
+  .stages details p {
+    margin-left: 2.8em;
+    max-width: 30ch;
+  }
+  .split.wide > img {
+    max-height: none;
+    min-height: 0;
+    align-self: stretch;
+  }
+  .rows {
+    grid-template-rows: repeat(4, 1fr);
+  }
+  .index .rows > div {
+    grid-template-columns: 41% 1fr;
+  }
+  .spread .link {
+    margin-top: 0;
+  }
+}
+@media (min-width: 801px) and (hover: hover) and (pointer: fine) {
+  .index .cards:has(a:nth-child(2):hover) {
+    grid-template-columns: 438fr 796fr 438fr;
+  }
+  .index .cards:has(a:nth-child(3):hover) {
+    grid-template-columns: 438fr 438fr 796fr;
+  }
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  header nav {
+    font-size: 1.45vw;
+  }
+  header .logo {
+    left: 46%;
+  }
+  .index .cards h3 {
+    font-size: 2.65vw;
+  }
+  .reviews blockquote {
+    margin-right: 2%;
+  }
+  .reviews blockquote::before {
+    font-size: 3.6em;
+  }
+  .columns h1 {
+    font-size: 5.2vw;
+  }
+  .columns h2 {
+    font-size: 5.6vw;
+  }
+}
+@media (max-width: 800px) {
+  .reviews {
+    grid-template-columns: 1fr;
+    gap: 52px;
+    max-width: 480px;
+    margin: 32px auto 0;
+  }
+  .reviews blockquote {
+    margin: 24px 2% 0 38px;
+    max-width: 36ch;
+  }
+  .reviews figcaption {
+    margin: 22px 0 0 38px;
+  }
+  .reviews blockquote::before {
+    font-size: 56px;
+    right: calc(100% + 8px);
+  }
+  .hero {
+    gap: 0;
+  }
+  .cover {
+    height: min(74vw, 34svh);
+    min-height: 140px;
+  }
+  .cover > img {
+    object-position: center 73%;
+  }
+  .intro {
+    padding: min(4svh, 6vw) 0 0;
+  }
+  .intro h1 {
+    font-size: min(8.7vw, 5.5svh);
+  }
+  #slide {
+    width: min(55vw, 28svh);
+    margin: min(3svh, 5vw) auto 1.5svh;
+  }
+  #slide span {
+    white-space: nowrap;
+    font-size: clamp(9px, 1.4svh, 12px);
+  }
+  .tags {
+    gap: 4px 14px;
+    font-size: clamp(11px, 1.6svh, 14px);
+    max-width: 380px;
+  }
+  .index header {
+    height: clamp(48px, 8svh, 66px);
+  }
+  .split.wide > img {
+    height: auto;
+    aspect-ratio: 1.35;
+  }
+  .rows {
+    grid-template-rows: repeat(4, 1fr);
+  }
+  .title > div {
+    max-width: 100%;
+  }
+  .cards a,
+  .four > div {
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stages details::details-content {
+    display: block;
+    overflow: hidden;
+    block-size: 0;
+    opacity: 0;
+    interpolate-size: allow-keywords;
+    transition:
+      block-size 0.45s ease,
+      opacity 0.32s ease,
+      content-visibility 0.45s allow-discrete;
+  }
+  .stages details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+  .rows .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.8s ease,
+      transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .rows .shown {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .index .cards {
+    transition: none;
+  }
+}
+/* Keep the large brand on the photo without repeating it in the mobile bar. */
+@media (max-width: 800px) {
+  .index header .logo img {
+    display: none;
+  }
+  .index header .logo::before {
+    content: "Главная";
+  }
+  .index header .logo {
+    width: auto;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .index header {
+    position: absolute;
+    margin: 0;
+    height: 12svh;
+  }
+  .index header .logo {
+    color: white;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 50.73% 1fr;
+    height: 100svh;
+    min-height: 300px;
+    gap: 0;
+  }
+  .cover {
+    height: 100%;
+    max-height: none;
+  }
+  .intro {
+    padding: 0;
+    margin: 13svh 0 1svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+  }
+  .intro h1 {
+    font-size: min(4.5vw, 7.5svh);
+  }
+  #slide {
+    width: min(24vw, 40svh);
+    height: auto;
+    margin: 0;
+  }
+  #slide span {
+    font-size: 8px;
+  }
+  .tags {
+    font-size: 10px;
+    width: 95%;
+    gap: 2px 8px;
+    margin: 0;
+  }
+  .index header nav {
+    font-size: 1.35vw;
+  }
+  .index header.open nav {
+    font-size: 16px;
+    max-height: 88svh;
+    overflow: auto;
   }
 }

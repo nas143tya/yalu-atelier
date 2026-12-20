@@ -1,6 +1,11 @@
 const fs = require("fs"),
   assert = require("node:assert/strict"),
   { JSDOM } = require("jsdom");
+assert.equal(
+  fs.readFileSync("dist/assets/logo.svg", "utf8").match(/fill="#251f19"/g)
+    .length,
+  4,
+);
 const pages = fs.readdirSync("dist").filter((x) => x.endsWith(".html"));
 assert.equal(pages.length, 21);
 let counts = { images: 0, forms: 0, links: 0 };
@@ -11,6 +16,10 @@ for (const page of pages) {
   });
   const doc = w.document;
   assert.equal(doc.querySelectorAll("h1").length, 1, page);
+  if (page === "index.html") {
+    assert.equal(doc.querySelectorAll(".reviews figure blockquote").length, 3);
+    assert.equal(doc.querySelectorAll(".stages details").length, 4);
+  }
   assert(!doc.body.innerHTML.includes("undefined"));
   for (const el of doc.querySelectorAll("a,img,script,link")) {
     const href = el.getAttribute("src") || el.getAttribute("href");

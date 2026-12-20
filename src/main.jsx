@@ -105,3 +105,43 @@ document.querySelectorAll("details").forEach((d) =>
       });
   }),
 );
+
+const precisePointer = window.matchMedia?.("(hover:hover) and (pointer:fine)");
+const stageList = document.querySelector(".stages .accordion");
+if (stageList) {
+  let timer;
+  const cancel = () => clearTimeout(timer);
+  for (const stage of stageList.querySelectorAll("details")) {
+    const title = stage.querySelector("summary");
+    title.addEventListener("pointerenter", (event) => {
+      if (!precisePointer?.matches || event.pointerType === "touch") return;
+      cancel();
+      timer = setTimeout(() => {
+        for (const other of stageList.children) other.open = other === stage;
+      }, 110);
+    });
+    title.addEventListener("pointerleave", cancel);
+    title.addEventListener("click", cancel);
+  }
+}
+
+// Keep each photo and its description on the same animation timeline.
+if (
+  "IntersectionObserver" in window &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries)
+        if (entry.isIntersecting) {
+          entry.target.classList.add("shown");
+          observer.unobserve(entry.target);
+        }
+    },
+    { threshold: 0.12 },
+  );
+  document.querySelectorAll(".rows > div").forEach((row) => {
+    row.classList.add("reveal");
+    observer.observe(row);
+  });
+}
