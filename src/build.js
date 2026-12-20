@@ -54,7 +54,7 @@ const label = [
   "Контакты",
   ...data.slice(10).map((p) => p.text[1]),
 ];
-const nav = (withArrow) => [0, 1, 3, 4, 2, 9, 6]
+const nav = (withArrow) => (withArrow ? [0, 1, 3, 4, 2, 9, 6] : [0, 1, 3, 4, 2, 6])
   .map(
     (i) =>
       '<a href="' +
@@ -67,12 +67,20 @@ const nav = (withArrow) => [0, 1, 3, 4, 2, 9, 6]
   .join("");
 const logo =
   '<a class="logo" href="index.html"><img src="assets/logo.svg" alt="YALU"></a>';
-const contacts =
-  '<a href="tel:+79200428488">+7 (920) 042-84-88</a><a href="https://t.me/yalu_florals">Канал в Telegram ↗</a><a href="https://vk.ru/club211249933">ВКонтакте ↗</a>';
+const phone =
+  '<a href="tel:+79200428488">+7 (920) 042-84-88</a>';
+const socials = '<a href="https://t.me/yalu_florals">Канал в Telegram ↗</a><a href="https://vk.ru/club211249933">ВКонтакте ↗</a>';
+const contacts = phone + socials;
 const h = data[0].text,
   steps = data[3].text;
+const stageCopy = {
+  4: h[40],
+  9: "Подбираем цвета, материалы и фактуры. Вместе решаем, какие образы оставить.",
+  14: "Рисуем эскизы и составляем смету. Согласуем с вами каждую деталь.",
+  19: "Собираем декор на площадке и проверяем свет до приезда гостей.",
+};
 const form = (n, tag = "h2") =>
-  html`<section class="split wide inquiry">${img(n, "Цветочная композиция на столе")}<div><${tag}>Расскажите<br><i>о событии</i></${tag}><div class="request-form"></div></div></section>`;
+  html`<section class="split wide inquiry">${img(n, "Цветочная композиция на столе")}<div><${tag}>Расскажите<br>о событии</${tag}><div class="request-form"></div></div></section>`;
 function accordion(pairs) {
   return (
     '<div class="accordion">' +
@@ -95,7 +103,7 @@ function cards(indices, covers) {
         html`<a href="${names[id]}.html"
           >${img(covers[j])}
           <h3>${label[id]}</h3>
-          <small>Свадьба　/　${data[id].text[2]}</small></a
+          <small>Свадьба${indices.length === 3 ? "" : "　/　" + data[id].text[2]}</small></a
         >`,
     )}
   </div>`;
@@ -177,7 +185,7 @@ function home() {
       <img src="assets/10.webp" alt="Невеста в лучах света" loading="lazy" />
       <div>
         <h2>От замысла<br /><i>до монтажа</i></h2>
-        ${accordion([4, 9, 14, 19].map((i) => [steps[i], i === 4 ? h[40] : steps[i + 1]]))}${link("process", "Весь процесс")}
+        ${accordion([4, 9, 14, 19].map((i) => [steps[i], stageCopy[i]]))}${link("process", "Весь процесс")}
       </div>
     </section>
     <section class="columns">
@@ -433,10 +441,10 @@ function page(i) {
     ${img(i === 7 ? 33 : 62)}
     <div>
       <h1>
-        ${i === 7 ? "Спасибо!<br><i>Заявка проверена</i>" : "404<br><i>Страница не найдена</i>"}
+        ${i === 7 ? "Спасибо!<br><i>Заявка у нас</i>" : "404<br><i>Страница не найдена</i>"}
       </h1>
       <p>
-        ${i === 7 ? "Это учебный сценарий. Данные не отправлены и не сохранены." : t[0]}
+        ${i === 7 ? t[1] : t[0]}
       </p>
       ${link("catalog", "Смотреть проекты")}<br />${link("index", "На главную")}
     </div>
@@ -468,13 +476,15 @@ names.forEach((slug, i) => {
         </header>
         <main id="main">${page(i)}</main>
         <footer>
-          <nav>${nav(false)}</nav>
+          <div class="foot-top">${phone}<nav>${nav(false)}</nav></div>
           <div class="foot">
-            <div>${contacts}</div>
-            ${logo}<small
-              >Учебный проект<br />Школа дизайна НИУ ВШЭ<br />Приём заявок
-              отключён</small
-            >
+            <div>${socials}</div>
+            ${logo}
+            <small class="legal">
+              <span>${h[72]}</span>
+              <span>${h[73]}</span>
+              <span>${h[74]}</span>
+            </small>
           </div>
         </footer>
       </body>

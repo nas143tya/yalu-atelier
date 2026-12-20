@@ -14,7 +14,7 @@ function RequestForm() {
       !/^\d{10,15}$/.test(values.phone.replace(/\D/g, ""))
     )
       err.phone = "Укажите телефон с кодом города или страны, от 10 до 15 цифр";
-    if (!values.consent) err.consent = "Подтвердите участие в демонстрации";
+    if (!values.consent) err.consent = "Подтвердите согласие, чтобы отправить заявку.";
     set(err);
     const first = Object.keys(err)[0];
     if (first) form.elements[first].focus();
@@ -22,19 +22,16 @@ function RequestForm() {
   }
   return (
     <form noValidate onSubmit={check}>
-      <p className="notice">
-        Учебная заявка. Используйте вымышленные данные. Они не сохраняются и не
-        отправляются.
-      </p>
       <div className="fields">
         {[
           ["name", "Имя"],
           ["phone", "Телефон"],
-          ["social", "Ссылка на соцсеть (необязательно)"],
+          ["social", "Ссылка на соцсеть"],
         ].map(([key, title]) => (
           <label key={key}>
-            {title}
             <input
+              aria-label={title}
+              placeholder={title}
               autoComplete="off"
               type={key === "phone" ? "tel" : "text"}
               name={key}
@@ -55,11 +52,15 @@ function RequestForm() {
           required
           aria-describedby="consentError"
         />
-        Я понимаю, что это учебная демонстрация
+        Я даю согласие на обработку персональных данных *
       </label>
       <span id="consentError" role="alert">
         {errors.consent}
       </span>
+      <div className="form-docs">
+        <span>Текст согласия</span>
+        <span>Политика конфиденциальности</span>
+      </div>
       <button className="link">Рассказать о проекте　→</button>
     </form>
   );
@@ -84,9 +85,9 @@ const slide = document.querySelector("#slide");
 if (slide) {
   const items = [
     [1, "Камерный ужин"],
-    [7, "Свадьба"],
-    [6, "Пространство"],
-    [5, "Съёмка"],
+    [45, "Флористика"],
+    [92, "Ужин под сводами"],
+    [26, "Сервировка"],
   ];
   let i = 0;
   slide.onclick = () => {
