@@ -145,3 +145,15 @@ if (
     observer.observe(row);
   });
 }
+
+document.querySelectorAll(".reviews .read-more").forEach((button) => {
+  const quote = document.getElementById(button.getAttribute("aria-controls"));
+  quote.classList.add("excerpt");
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    const expanded = button.getAttribute("aria-expanded") !== "true";
+    quote.classList.toggle("excerpt", !expanded);
+    button.setAttribute("aria-expanded", String(expanded));
+    button.textContent = expanded ? "Свернуть" : "Читать далее";
+  });
+});

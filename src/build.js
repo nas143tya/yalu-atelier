@@ -54,14 +54,14 @@ const label = [
   "Контакты",
   ...data.slice(10).map((p) => p.text[1]),
 ];
-const nav = [0, 1, 3, 4, 2, 9, 6]
+const nav = (withArrow) => [0, 1, 3, 4, 2, 9, 6]
   .map(
     (i) =>
       '<a href="' +
       names[i] +
       '.html">' +
       label[i] +
-      (i === 6 ? "　→" : "") +
+      (withArrow && i === 6 ? "　→" : "") +
       "</a>",
   )
   .join("");
@@ -198,7 +198,8 @@ function home() {
           (j, i) =>
             html`<figure>
               ${img(14 + i, ["Жених и невеста", "Команда готовит декорации", "Модель у окна среди цветов"][i])}
-              <blockquote>${h[j]}</blockquote>
+              <blockquote><span id="review-${i}">${h[j]}</span></blockquote>
+              <button type="button" class="read-more" aria-controls="review-${i}" aria-expanded="false" hidden>Читать далее</button>
               <figcaption>${h[j + 1]}<small>${h[j + 2]}</small></figcaption>
             </figure>`,
         )}
@@ -463,11 +464,11 @@ names.forEach((slug, i) => {
           >
             Меню
           </button>
-          <nav id="navigation">${nav}</nav>
+          <nav id="navigation">${nav(true)}</nav>
         </header>
         <main id="main">${page(i)}</main>
         <footer>
-          <nav>${nav}</nav>
+          <nav>${nav(false)}</nav>
           <div class="foot">
             <div>${contacts}</div>
             ${logo}<small
