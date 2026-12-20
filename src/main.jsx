@@ -1,0 +1,107 @@
+import { flushSync } from "react-dom";
+import React, { useState } from "react";
+import { createRoot } from "react-dom/client";
+function RequestForm() {
+  const [errors, set] = useState({});
+  function check(e) {
+    e.preventDefault();
+    const form = e.currentTarget,
+      values = Object.fromEntries(new FormData(form)),
+      err = {};
+    if (!values.name.trim()) err.name = "Как к вам обращаться?";
+    if (
+      !/^\+?[\d\s()–-]+$/.test(values.phone) ||
+      !/^\d{10,15}$/.test(values.phone.replace(/\D/g, ""))
+    )
+      err.phone = "Укажите телефон с кодом города или страны, от 10 до 15 цифр";
+    if (!values.consent) err.consent = "Подтвердите участие в демонстрации";
+    set(err);
+    const first = Object.keys(err)[0];
+    if (first) form.elements[first].focus();
+    else location.assign("thanks.html");
+  }
+  return (
+    <form noValidate onSubmit={check}>
+      <p className="notice">
+        Учебная заявка. Используйте вымышленные данные. Они не сохраняются и не
+        отправляются.
+      </p>
+      <div className="fields">
+        {[
+          ["name", "Имя"],
+          ["phone", "Телефон"],
+          ["social", "Ссылка на соцсеть (необязательно)"],
+        ].map(([key, title]) => (
+          <label key={key}>
+            {title}
+            <input
+              autoComplete="off"
+              type={key === "phone" ? "tel" : "text"}
+              name={key}
+              required={key !== "social"}
+              aria-invalid={!!errors[key]}
+              aria-describedby={key + "Error"}
+            />
+            <span role="alert" id={key + "Error"}>
+              {errors[key]}
+            </span>
+          </label>
+        ))}
+      </div>
+      <label className="consent">
+        <input
+          type="checkbox"
+          name="consent"
+          required
+          aria-describedby="consentError"
+        />
+        Я понимаю, что это учебная демонстрация
+      </label>
+      <span id="consentError" role="alert">
+        {errors.consent}
+      </span>
+      <button className="link">Рассказать о проекте　→</button>
+    </form>
+  );
+}
+document
+  .querySelectorAll(".request-form")
+  .forEach((el) => flushSync(() => createRoot(el).render(<RequestForm />)));
+const menu = document.querySelector("#menu");
+function toggle(open) {
+  menu.setAttribute("aria-expanded", open);
+  document.querySelector("header").classList.toggle("open", open);
+  menu.textContent = open ? "Закрыть" : "Меню";
+}
+menu.onclick = () => toggle(menu.getAttribute("aria-expanded") !== "true");
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    toggle(false);
+    menu.focus();
+  }
+});
+const slide = document.querySelector("#slide");
+if (slide) {
+  const items = [
+    [1, "Камерный ужин"],
+    [7, "Свадьба"],
+    [6, "Пространство"],
+    [5, "Съёмка"],
+  ];
+  let i = 0;
+  slide.onclick = () => {
+    i = (i + 1) % 4;
+    const [pic, title] = items[i];
+    slide.querySelector("img").src = "assets/" + pic + ".webp";
+    slide.querySelector("span").textContent =
+      "0" + (i + 1) + "　/　04　　 " + title;
+  };
+}
+document.querySelectorAll("details").forEach((d) =>
+  d.addEventListener("toggle", () => {
+    if (d.open)
+      d.parentElement.querySelectorAll("details").forEach((other) => {
+        if (d !== other) other.open = false;
+      });
+  }),
+);

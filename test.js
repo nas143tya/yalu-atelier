@@ -1,0 +1,73 @@
+const fs = require("fs"),
+  assert = require("node:assert/strict"),
+  { JSDOM } = require("jsdom");
+const pages = fs.readdirSync("dist").filter((x) => x.endsWith(".html"));
+assert.equal(pages.length, 21);
+let counts = { images: 0, forms: 0, links: 0 };
+for (const page of pages) {
+  const { window: w } = new JSDOM(fs.readFileSync("dist/" + page, "utf8"), {
+    runScripts: "outside-only",
+    url: "https://example.org/" + page,
+  });
+  const doc = w.document;
+  assert.equal(doc.querySelectorAll("h1").length, 1, page);
+  assert(!doc.body.innerHTML.includes("undefined"));
+  for (const el of doc.querySelectorAll("a,img,script,link")) {
+    const href = el.getAttribute("src") || el.getAttribute("href");
+    if (el.tagName === "IMG") {
+      counts.images++;
+      assert(el.hasAttribute("alt"));
+    } else counts.links++;
+    if (href.startsWith("#")) assert(doc.querySelector(href));
+    else if (!href.includes(":")) assert(fs.existsSync("dist/" + href), href);
+  }
+  if (doc.querySelector(".request-form")) counts.forms++;
+  w.close();
+}
+console.log(pages.length, counts);
+const { window: w } = new JSDOM(fs.readFileSync("dist/index.html", "utf8"), {
+  runScripts: "outside-only",
+  url: "https://example.org/index.html",
+});
+const doc = w.document;
+w.eval(
+  fs
+    .readFileSync("dist/main.js", "utf8")
+    .replace(
+      /location.assign\("thanks.html"\)/,
+      'window.destination="thanks.html"',
+    ),
+);
+const wait = () => new Promise((resolve) => setTimeout(resolve, 350));
+async function test() {
+  await wait();
+  doc.querySelector("#menu").click();
+  assert.equal(
+    doc.querySelector("#menu").getAttribute("aria-expanded"),
+    "true",
+  );
+  doc.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" }));
+  assert.equal(
+    doc.querySelector("#menu").getAttribute("aria-expanded"),
+    "false",
+  );
+  doc.querySelector("#slide").click();
+  assert(doc.querySelector("#slide span").textContent.includes("02"));
+  doc.querySelectorAll("summary")[1].click();
+  await wait();
+  assert.equal(doc.querySelectorAll("details[open]").length, 1);
+  const f = doc.querySelector("form");
+  f.querySelector("button").click();
+  await wait();
+  assert.equal(doc.querySelectorAll("[aria-invalid=true]").length, 2);
+  assert(doc.querySelector("#consentError").textContent.length);
+  f.elements.name.value = "Тест";
+  f.elements.phone.value = "0000000000";
+  f.elements.consent.click();
+  f.querySelector("button").click();
+  await wait();
+  assert.equal(w.destination, "thanks.html");
+  console.log("Menu, slider, accordion, form OK");
+  w.close();
+}
+test();
