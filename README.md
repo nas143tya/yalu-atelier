@@ -1,6 +1,6 @@
 # YALU · ателье событий
 
-[Открыть сайт YALU](https://yalu-atelier-hse.nas143tya.chatgpt.site/) · [Форма на React](https://yalu-atelier-hse.nas143tya.chatgpt.site/request.html)
+[Открыть сайт YALU](https://nas143tya.github.io/yalu-atelier/) · [Форма на React](https://nas143tya.github.io/yalu-atelier/request.html)
 
 Учебный проект Школы дизайна НИУ ВШЭ. Помогает паре выбрать стиль оформления, понять порядок работ и бюджет, затем перейти к обсуждению проекта.
 
@@ -28,8 +28,8 @@ npm start
 
 ## Публикация
 
-Основной сайт опубликован через Sites. Его обновляют отдельно из проверенной сборки.
+Сайт работает на [GitHub Pages](https://nas143tya.github.io/yalu-atelier/). Исходники находятся в ветке `main`, опубликованная статическая сборка — в корне ветки `gh-pages`. Все фотографии, шрифты и скрипты размещены в самом проекте.
 
-Для дополнительной публикации через GitHub Pages в публичном репозитории выберите Settings → Pages → Source → GitHub Actions. Первый запуск выполните в Actions → YALU Pages → Run workflow на ветке main. При следующих изменениях main GitHub Actions автоматически соберёт проект и опубликует его на GitHub Pages после успешных тестов.
+Перед обновлением выполните `npm ci`, `npm run build` и `npm test`. Для публикации из ветки перенесите содержимое `dist/` в корень `gh-pages`, сохраните файл `.nojekyll` и отправьте изменения в GitHub. Проверьте [статус публикации](https://github.com/nas143tya/yalu-atelier/actions) и откройте сайт без авторизации.
 
 Форма демонстрационная. Не вводите реальные персональные данные. Фотографии и логотип не передаются для свободного использования.
