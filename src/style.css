@@ -1225,3 +1225,67 @@ p {
  .form-docs{gap:.6em 1.6em}
  .fields input{font-size:16px}
 }
+
+@font-face {
+  font-family: Inter;
+  src: url(assets/inter-latin-300-normal.woff2);
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(assets/inter-cyrillic-300-normal.woff2);
+  font-weight: 300;
+  font-display: swap;
+  unicode-range: U+0400-052F, U+20BD;
+}
+.atelier .spread > div {
+  letter-spacing: -0.012em;
+  font-weight: 300;
+}
+.atelier p br {
+  display: none;
+}
+@media (min-width: 801px) {
+  .atelier {
+    grid-template-columns: 764fr 860fr;
+    column-gap: min(5vw, 96px);
+  }
+  .atelier .pair {
+    grid-template-columns: 284fr 552fr;
+  }
+  .atelier .pair img:first-child {
+    aspect-ratio: 284 / 328;
+  }
+  .atelier .pair img:last-child {
+    aspect-ratio: 552 / 826;
+  }
+  .atelier h2 {
+    letter-spacing: -0.045em;
+    font-size: min(6.6667vw, 128px);
+    line-height: 0.9765625;
+  }
+  .atelier small {
+    display: block;
+    font-size: max(12px, min(1.04167vw, 20px));
+    line-height: 1.35;
+    white-space: pre-wrap;
+  }
+  .atelier p {
+    max-width: min(100%, 23.77em);
+    margin-top: min(1.77083vw, 34px);
+    font-size: max(15px, min(1.35417vw, 26px));
+    line-height: 1.34615;
+  }
+  .atelier .link {
+    word-spacing: -0.125em;
+    margin-top: min(7.23958vw, 139px);
+    font-size: max(18px, min(1.66667vw, 32px));
+    line-height: 1.375;
+  }
+}
+@media (min-width: 1110px) {
+  .atelier p br {
+    display: initial;
+  }
+}

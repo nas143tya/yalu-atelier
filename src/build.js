@@ -6,7 +6,8 @@ for (const family of ["inter", "cormorant-garamond"]) {
   const path = "node_modules/@fontsource/" + family + "/";
   fs.copyFileSync(path + "LICENSE", "dist/assets/" + family + "-license.txt");
   for (const name of fs.readdirSync(path + "files"))
-    if (/-(latin|cyrillic)-400-(normal|italic).woff2$/.test(name))
+    if (/-(latin|cyrillic)-400-(normal|italic)\.woff2$/.test(name) ||
+        /^inter-(latin|cyrillic)-300-normal\.woff2$/.test(name))
       fs.copyFileSync(path + "files/" + name, "dist/assets/" + name);
 }
 fs.copyFileSync("src/style.css", "dist/style.css");
@@ -145,12 +146,12 @@ function home() {
         </div>
       </div>
     </section>
-    <section class="split">
+    <section class="split atelier">
       <div class="spread">
         <h2><i>Ателье</i><br />для события</h2>
         <div>
           <small>${h[14]}</small>
-          <p>${h[15]}</p>
+          <p>${h[15].replace("пространство ", "пространство <br>")}</p>
           ${link("history", "История YALU")}
         </div>
       </div>
