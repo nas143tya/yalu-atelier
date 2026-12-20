@@ -454,11 +454,6 @@ details p {
 .contacts a.link {
   margin-top: 3em;
 }
-.notice {
-  font-size: 0.86em;
-  margin: 2.5em 0;
-  max-width: 46ch;
-}
 .fields {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -680,9 +675,6 @@ footer nav {
   }
   .fields label:last-child {
     grid-column: auto;
-  }
-  .notice {
-    margin: 20px 0 30px;
   }
   .spread {
     gap: 24px;
@@ -1167,4 +1159,69 @@ p {
   .reviews .read-more {
     margin-left: 38px;
   }
+}
+
+/* Геометрия общей формы и подвала в макете 1920 px. */
+.inquiry :is(h1,h2) {
+  font-size:clamp(48px,7.71vw,148px);
+  line-height:.98;
+}
+.inquiry .request-form {
+  margin-top:min(5.75vw,110px);
+}
+.fields {
+  gap:min(1.8vw,35px) var(--gap);
+  font-size:1em;
+}
+.fields input {
+  padding:.65em 0 .82em;
+  border-color:#898782;
+  color:inherit;
+}
+.fields input::placeholder {color:#939297;opacity:1}
+.consent,.form-docs,#consentError {
+  font-size:max(13px,.77em);
+}
+.consent {
+  gap:.85em;
+  margin-top:2.4em;
+}
+.consent input {
+  appearance:none;
+  border-radius:50%;
+  width:.8em;
+  height:.8em;
+  flex:none;
+  padding:0;
+  margin:0;
+  font:inherit;
+  border:1px solid currentColor;
+}
+.consent input:checked {background:currentColor}
+.form-docs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.45em 3em;
+  margin:.7em 0 0 1.65em;
+}
+.form-docs span,.legal span+span {text-decoration:underline;text-underline-offset:.2em}
+.request-form .link {margin-top:2.4em;font-size:1.23em}
+.foot-top {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:max(13px,.846em)}
+.foot-top nav {font-size:inherit;gap:min(2.35vw,45px)}
+.foot {margin-top:min(8.3vw,160px);font-size:max(13px,.846em)}
+.foot small.legal {
+  display:grid;
+  gap:1.05em;
+  font-size:1em;
+}
+.foot a:not(.logo) {margin-top:1.4em}
+.foot>*:not(.logo){padding-bottom:min(2.6vw,50px)}
+@media(max-width:800px){
+ .foot-top {grid-template-columns:1fr;gap:24px}
+ .foot {font-size:clamp(11px,2.6vw,14px)}
+ .foot small.legal{font-size:inherit}
+ .inquiry :is(h1,h2){font-size:12vw}
+ .request-form .link{font-size:1.12em}
+ .form-docs{gap:.6em 1.6em}
+ .fields input{font-size:16px}
 }

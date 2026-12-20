@@ -497,7 +497,7 @@ function RequestForm() {
       err = {};
     if (!values.name.trim()) err.name = "Как к вам обращаться?";
     if (!/^\+?[\d\s()–-]+$/.test(values.phone) || !/^\d{10,15}$/.test(values.phone.replace(/\D/g, ""))) err.phone = "Укажите телефон с кодом города или страны, от 10 до 15 цифр";
-    if (!values.consent) err.consent = "Подтвердите участие в демонстрации";
+    if (!values.consent) err.consent = "Подтвердите согласие, чтобы отправить заявку.";
     set(err);
     const first = Object.keys(err)[0];
     if (first) form.elements[first].focus();else location.assign("thanks.html");
@@ -505,13 +505,13 @@ function RequestForm() {
   return /*#__PURE__*/(react_production_min_namespaceFn().createElement)("form", {
     noValidate: true,
     onSubmit: check
-  }, /*#__PURE__*/(react_production_min_namespaceFn().createElement)("p", {
-    className: "notice"
-  }, "\u0423\u0447\u0435\u0431\u043D\u0430\u044F \u0437\u0430\u044F\u0432\u043A\u0430. \u0418\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u0432\u044B\u043C\u044B\u0448\u043B\u0435\u043D\u043D\u044B\u0435 \u0434\u0430\u043D\u043D\u044B\u0435. \u041E\u043D\u0438 \u043D\u0435 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F \u0438 \u043D\u0435 \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u044E\u0442\u0441\u044F."), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("div", {
+  }, /*#__PURE__*/(react_production_min_namespaceFn().createElement)("div", {
     className: "fields"
-  }, [["name", "Имя"], ["phone", "Телефон"], ["social", "Ссылка на соцсеть (необязательно)"]].map(([key, title]) => /*#__PURE__*/(react_production_min_namespaceFn().createElement)("label", {
+  }, [["name", "Имя"], ["phone", "Телефон"], ["social", "Ссылка на соцсеть"]].map(([key, title]) => /*#__PURE__*/(react_production_min_namespaceFn().createElement)("label", {
     key: key
-  }, title, /*#__PURE__*/(react_production_min_namespaceFn().createElement)("input", {
+  }, /*#__PURE__*/(react_production_min_namespaceFn().createElement)("input", {
+    "aria-label": title,
+    placeholder: title,
     autoComplete: "off",
     type: key === "phone" ? "tel" : "text",
     name: key,
@@ -528,10 +528,12 @@ function RequestForm() {
     name: "consent",
     required: true,
     "aria-describedby": "consentError"
-  }), "\u042F \u043F\u043E\u043D\u0438\u043C\u0430\u044E, \u0447\u0442\u043E \u044D\u0442\u043E \u0443\u0447\u0435\u0431\u043D\u0430\u044F \u0434\u0435\u043C\u043E\u043D\u0441\u0442\u0440\u0430\u0446\u0438\u044F"), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("span", {
+  }), "\u042F \u0434\u0430\u044E \u0441\u043E\u0433\u043B\u0430\u0441\u0438\u0435 \u043D\u0430 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443 \u043F\u0435\u0440\u0441\u043E\u043D\u0430\u043B\u044C\u043D\u044B\u0445 \u0434\u0430\u043D\u043D\u044B\u0445 *"), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("span", {
     id: "consentError",
     role: "alert"
-  }, errors.consent), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("button", {
+  }, errors.consent), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("div", {
+    className: "form-docs"
+  }, /*#__PURE__*/(react_production_min_namespaceFn().createElement)("span", null, "\u0422\u0435\u043A\u0441\u0442 \u0441\u043E\u0433\u043B\u0430\u0441\u0438\u044F"), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("span", null, "\u041F\u043E\u043B\u0438\u0442\u0438\u043A\u0430 \u043A\u043E\u043D\u0444\u0438\u0434\u0435\u043D\u0446\u0438\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u0438")), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("button", {
     className: "link"
   }, "\u0420\u0430\u0441\u0441\u043A\u0430\u0437\u0430\u0442\u044C \u043E \u043F\u0440\u043E\u0435\u043A\u0442\u0435\u3000\u2192"));
 }
@@ -551,7 +553,7 @@ document.addEventListener("keydown", e => {
 });
 const slide = document.querySelector("#slide");
 if (slide) {
-  const items = [[1, "Камерный ужин"], [7, "Свадьба"], [6, "Пространство"], [5, "Съёмка"]];
+  const items = [[1, "Камерный ужин"], [45, "Флористика"], [92, "Ужин под сводами"], [26, "Сервировка"]];
   let i = 0;
   slide.onclick = () => {
     i = (i + 1) % 4;
