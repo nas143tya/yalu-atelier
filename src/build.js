@@ -6,11 +6,14 @@ for (const family of ["inter", "cormorant-garamond"]) {
   const path = "node_modules/@fontsource/" + family + "/";
   fs.copyFileSync(path + "LICENSE", "dist/assets/" + family + "-license.txt");
   for (const name of fs.readdirSync(path + "files"))
-    if (/-(latin|cyrillic)-400-(normal|italic)\.woff2$/.test(name) ||
-        /^inter-(latin|cyrillic)-300-normal\.woff2$/.test(name))
+    if (/-(latin|cyrillic)-(300|400)-(normal|italic)\.woff2$/.test(name))
       fs.copyFileSync(path + "files/" + name, "dist/assets/" + name);
 }
-fs.copyFileSync("src/style.css", "dist/style.css");
+// Keep desktop measurements in the 1920 px artboard's units.
+// Convert only the layout sheet to rem. Mobile and accessibility rules stay independent.
+const layout = fs.readFileSync("src/layout.css", "utf8")
+  .replace(/(\d+(?:\.\d+)?)px/g, (_, value) => value / 16 + "rem");
+fs.writeFileSync("dist/style.css", fs.readFileSync("src/style.css", "utf8") + "\n" + layout);
 const html = (s, ...a) =>
   s.reduce(
     (out, part, i) =>
@@ -82,13 +85,13 @@ const stageCopy = {
 };
 const form = (n, tag = "h2") =>
   html`<section class="split wide inquiry">${img(n, "Цветочная композиция на столе")}<div><${tag}>Расскажите<br>о событии</${tag}><div class="request-form"></div></div></section>`;
-function accordion(pairs) {
+function accordion(pairs, allOpen = false) {
   return (
     '<div class="accordion">' +
     pairs
       .map(
         ([title, copy], i) =>
-          html`<details ${i ? "" : "open"}>
+          html`<details ${i && !allOpen ? "" : "open"}>
             <summary><small>0${i + 1}</small>${title}</summary>
             <p>${copy}</p>
           </details>`,
@@ -98,16 +101,19 @@ function accordion(pairs) {
   );
 }
 function cards(indices, covers) {
-  return html`<div class="cards">
-    ${indices.map(
+  const items = indices.map(
       (id, j) =>
         html`<a href="${names[id]}.html"
           >${img(covers[j])}
           <h3>${label[id]}</h3>
           <small>Свадьба${indices.length === 3 ? "" : "　/　" + data[id].text[2]}</small></a
         >`,
-    )}
-  </div>`;
+    );
+  if (indices.length === 3) return html`<div class="cards">${items}</div>`;
+  const groups = [];
+  for (let i = 0; i < items.length; i += 3)
+    groups.push(html`<div class="catalog-row">${items.slice(i,i+3)}</div>`);
+  return html`<div class="cards">${groups}</div>`;
 }
 function rows(t, start, n) {
   return html`<div class="rows">
@@ -216,7 +222,7 @@ function home() {
     </section>
     <section class="split">
       <div class="spread">
-        <h2>Одна команда, <i>одна ответственность</i></h2>
+        <h2>Одна команда, <i>одна<br> ответственность</i></h2>
         <div>
           <p>${h[48]}</p>
           <div class="duo">${img(12)}${img(13)}</div>
@@ -231,14 +237,22 @@ function home() {
     ${form(1)}`;
 }
 function wedding(i, t, p) {
+  const single = i === 17;
+  const [titleSize, firstLine, descriptionWidth] = [
+    [148, 2, 400], [148, 2, 370], [120, 1, 367], [148, 2, 394], [148, 2, 353], [132, 1, 341],
+    [139, 1, 431], [148, 1, 382], [148, 1, 311], [116, 2, 361], [134, 1, 345], [148, 2, 445],
+  ][i - 10];
+  const words = t[1].split(" ");
+  // The single-photo cover uses three fewer images.
+  const [detail, main, right, center, left, ...gallery] = p.slice(single ? 1 : 4);
   const next = i === 21 ? 10 : i + 1;
-  return html`<section class="columns">
+  return html`<section class="columns project-cover${single ? " single" : ""}" style="--title-size:${titleSize / 16}rem;--copy-width:${descriptionWidth / 16}rem">
       <div class="spread">
         <div>
           <small><a href="catalog.html">Проекты</a>　/　Свадьба</small>
           <h1>
-            ${t[1].split(" ").slice(0, -1).join(" ")}
-            <i>${t[1].split(" ").pop()}</i>
+            ${words.slice(0, firstLine).join(" ")}
+            <br><i>${words.slice(firstLine).join(" ")}</i>
           </h1>
         </div>
         <div>
@@ -247,10 +261,10 @@ function wedding(i, t, p) {
         </div>
       </div>
       <div class="photos">
-        ${[p[0], p[2], p[3], p[1]].map((n, j) => img(n, j === 3 ? t[1] : "", true))}
+        ${(single ? [p[0]] : [p[0], p[2], p[3], p[1]]).map((n, j) => img(n, single || j === 3 ? t[1] : "", true))}
       </div>
     </section>
-    <section class="split">
+    <section class="split solution">
       <div>
         <h2>От задачи<br /><i>к решению</i></h2>
         <h3>Задача</h3>
@@ -258,18 +272,18 @@ function wedding(i, t, p) {
         <h3>Решение</h3>
         <p>${t[8]}</p>
       </div>
-      <div class="pair">${img(p[4])}${img(p[5])}</div>
+      <div class="pair">${img(detail)}${img(main)}</div>
     </section>
     <section class="triptych wide">
-      ${[p[8], p[7], p[6]].map((n) => img(n))}
+      ${[left, center, right].map((n) => img(n))}
     </section>
-    <section class="tiles ${p.length === 18 ? "full" : ""}">
-      ${p.slice(9, -2).map((n, j) => img(n, t[1] + " — деталь оформления " + (j + 1)))}
+    <section class="tiles ${gallery.length === 9 ? "full" : gallery.length === 8 ? "six" : "five"}">
+      ${gallery.slice(0, -2).map((n, j) => img(n, t[1] + " — деталь оформления " + (j + 1)))}
     </section>
-    <section class="split">
+    <section class="split next-project">
       <div>
         <small>Следующий проект</small>
-        <h2>${label[next]}</h2>
+        <h2><i>${label[next]}</i></h2>
         <p>${t[11]}</p>
         ${link(names[next], "Смотреть проект")}
       </div>
@@ -314,14 +328,14 @@ function page(i) {
       <section class="split">
         <div class="duo">${img(29)}${img(30)}</div>
         <div>
-          <h2>Две фамилии, <i>одно имя</i></h2>
+          <h2>Две фамилии,<br> <i>одно имя</i></h2>
           <p>${t[1]}</p>
           <p>${t[2]}</p>
         </div>
       </section>
       <section class="split">
         <div>
-          <h2>Ателье <i>для события</i></h2>
+          <h2>Ателье<br> <i>для события</i></h2>
           <p>${t[4]}</p>
           ${link("team", "Наша команда")}
         </div>
@@ -331,7 +345,7 @@ function page(i) {
   if (i === 3)
     return html`<section class="columns">
         <div class="spread">
-          <h1>Как мы <i>работаем</i> над проектом?</h1>
+          <h1>Как мы <i>работаем</i><br> над проектом?</h1>
           <p>${t[1]}</p>
           ${link("request", "Обсудить проект")}
         </div>
@@ -348,20 +362,20 @@ function page(i) {
         return [
           html`<section class="split">
             ${info}
-            <div class="pair">${img(35)}${img(34)}</div>
+            <div class="pair meeting">${img(34)}${img(35)}${img(36)}</div>
           </section>`,
           html`<section>
-            <div class="split">${info}${img(36)}</div>
-            <div class="triptych">${img(37)}${img(38)}${img(39)}</div>
+            <div class="idea">${info}</div>
+            <div class="triptych">${img(37)}${img(39)}${img(38)}</div>
           </section>`,
-          html`<section class="triptych">${img(40)}${info}${img(41)}</section>`,
-          html`<section class="split">${img(7)}${info}</section>`,
+          html`<section class="triptych">${img(41)}${info}${img(40)}</section>`,
+          html`<section class="finish">${img(7)}${info}</section>`,
         ][k];
       })}${form(42)}`;
   if (i === 4)
     return html`<section>
         <div class="title">
-          <h1>Одна команда, <i>одна ответственность</i></h1>
+          <h1>Одна команда, <i>одна<br> ответственность</i></h1>
           <div>
             <p>${t[5]}</p>
             ${link("history", "История YALU")}
@@ -387,16 +401,16 @@ function page(i) {
         ${rows(t, 8, 41)}
       </section>
       <section class="split">
-        ${img(15)}
+        <div class="team-action">${img(15)}${img(43)}</div>
         <div>
-          <h2>Один контакт <i>на весь проект</i></h2>
+          <h2>Один контакт<br> <i>на весь проект</i></h2>
           ${link("process", "Как мы работаем")}
         </div>
       </section>
       ${form(11)}`;
   if (i === 6)
     return html`${form(60, "h1")}
-      <section class="split">
+      <section class="split briefing">
         ${img(61)}
         <div>
           <h2>Что будет <i>дальше</i></h2>
@@ -404,7 +418,7 @@ function page(i) {
             [t[19], t[21]],
             [t[23], t[22]],
             [t[26], t[25]],
-          ])}${link("process", "Весь процесс")}
+          ], true)}${link("process", "Весь процесс")}
         </div>
       </section>
       <section class="split">
@@ -433,21 +447,27 @@ function page(i) {
       ${img(11)}
       <div class="contacts">
         <small>${t[4]}</small>
-        <h1>Давайте <i>знакомиться</i></h1>
+        <h1>Давайте<br> <i>знакомиться</i></h1>
         <p>${t[1]}</p>
         ${contacts}${link("request", "Обсудить проект")}
       </div>
     </section>`;
-  return html`<section class="split wide">
-    ${img(i === 7 ? 33 : 62)}
+  if (i === 8)
+    return html`<section class="split wide missing">
+      ${img(62)}
+      <div><h1>${t[4]}</h1><h2>${t[0].replace(" одну деталь", "<br><i>одну деталь</i>")}</h2>
+      <p>${t[1]}</p><div class="destinations">${link("index", "На главную")}${link("catalog", "Смотреть проекты")}</div></div>
+    </section>`;
+  return html`<section class="split wide thanks-panel">
+    ${img(33)}
     <div>
       <h1>
-        ${i === 7 ? "Спасибо!<br><i>Заявка у нас</i>" : "404<br><i>Страница не найдена</i>"}
+        Спасибо!<br><i>Заявка у нас</i>
       </h1>
       <p>
-        ${i === 7 ? t[1] : t[0]}
+        ${t[1]}
       </p>
-      ${link("catalog", "Смотреть проекты")}<br />${link("index", "На главную")}
+      <div class="destinations">${link("catalog", "Смотреть проекты")}${link("index", "На главную")}</div>
     </div>
   </section>`;
 }

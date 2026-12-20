@@ -100,7 +100,7 @@ if (slide) {
 }
 document.querySelectorAll("details").forEach((d) =>
   d.addEventListener("toggle", () => {
-    if (d.open)
+    if (d.open && !d.closest(".briefing"))
       d.parentElement.querySelectorAll("details").forEach((other) => {
         if (d !== other) other.open = false;
       });
@@ -158,3 +158,42 @@ document.querySelectorAll(".reviews .read-more").forEach((button) => {
     button.textContent = expanded ? "Свернуть" : "Читать далее";
   });
 });
+
+// Open photographs from the centre as they enter the page. The underlying
+// images are always visible if motion or the animation API is unavailable.
+const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+if ("IntersectionObserver" in window && Element.prototype.animate) {
+  const reveal = new IntersectionObserver((entries) => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      reveal.unobserve(target);
+      if (reducedMotion?.matches) continue;
+      const order = [...target.parentElement.children].indexOf(target);
+      target.animate([
+        {clipPath: "inset(0 44%)", opacity: 0.1},
+        {clipPath: "inset(0 0%)", opacity: 1}
+      ], {duration: 850, delay: (order % 3) * 80, fill: "backwards",
+          easing: "cubic-bezier(.19,.72,.24,1)"});
+    }
+  }, {threshold: 0.08});
+  document.querySelectorAll(".tiles img, .triptych img, .pair img, .team-action img")
+    .forEach(img => reveal.observe(img));
+}
+
+// Only the chosen cover participates in the cross-page transition.
+function transitionCover(event, activation) {
+  if (!event.viewTransition || !activation || reducedMotion?.matches) return;
+  const from = activation.from?.url;
+  const to = activation.entry?.url;
+  if (!from || !to) return;
+  const otherPage = event.type === "pageswap" ? to : from;
+  const card = [...document.querySelectorAll(".cards a,.next-project a")]
+    .find(a => a.href === otherPage);
+  const photo = card?.querySelector("img") ||
+    document.querySelector(".project-cover .photos img:last-child");
+  if (!photo) return;
+  photo.style.viewTransitionName = "wedding";
+  event.viewTransition.finished.finally(() => photo.style.removeProperty("view-transition-name"));
+}
+window.addEventListener("pageswap", event => transitionCover(event, event.activation));
+window.addEventListener("pagereveal", event => transitionCover(event, window.navigation?.activation));

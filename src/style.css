@@ -446,12 +446,12 @@ details p {
 .full img:nth-child(4) {
   grid-row: span 2;
 }
-.contacts a,
+div.contacts a,
 .foot a {
   display: block;
   margin-top: 1em;
 }
-.contacts a.link {
+div.contacts a.link {
   margin-top: 3em;
 }
 .fields {

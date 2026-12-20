@@ -20,6 +20,18 @@ for (const page of pages) {
     assert.equal(doc.querySelectorAll(".reviews figure blockquote").length, 3);
     assert.equal(doc.querySelectorAll(".stages details").length, 4);
   }
+  if (page === "catalog.html") {
+    const rows = doc.querySelectorAll(".catalog-row");
+    assert.equal(rows.length, 4);
+    for (const row of rows) assert.equal(row.querySelectorAll("a").length, 3);
+  }
+  if (page.startsWith("project-")) {
+    const count = selector => doc.querySelectorAll(selector).length;
+    assert.equal(count(".photos img"), page === "project-8.html" ? 1 : 4, page);
+    assert.equal(count(".solution img"), 2, page);
+    assert.equal(count(".triptych img"), 3, page);
+    assert.equal(count(".tiles img"), ({"project-7.html": 6, "project-9.html": 5})[page] ?? 7, page);
+  }
   assert(!doc.body.innerHTML.includes("undefined"));
   for (const el of doc.querySelectorAll("a,img,script,link")) {
     const href = el.getAttribute("src") || el.getAttribute("href");
