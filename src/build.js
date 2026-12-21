@@ -482,7 +482,7 @@ names.forEach((slug, i) => {
         <meta name="robots" content="noindex" />
         <title>${label[i]} — YALU, ателье событий</title>
         <link rel="stylesheet" href="style.css" />
-        <script defer src="main.js"></script>
+        <script defer src="main.js?v=diagonal-2"></script>
       </head>
       <body class="${slug}">
         <a class="skip" href="#main">К содержанию</a>

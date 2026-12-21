@@ -186,10 +186,10 @@ if (diagonal) {
     }
     const { top, height } = diagonal.getBoundingClientRect();
     const visible = window.innerHeight - header.offsetHeight;
-    // Start once the upper part enters, finish before the row leaves.
-    const distance = visible + height;
-    const progress = (window.innerHeight - top) / distance;
-    const t = Math.max(0, Math.min(1, (progress - 0.2) / 0.6));
+    // Complete the reversal while the upper edges are still visible.
+    const start = header.offsetHeight + visible * 0.8;
+    const distance = Math.max(1, visible * 0.75);
+    const t = Math.max(0, Math.min(1, (start - top) / distance));
     const eased = t * t * (3 - 2 * t);
     const rise = height - left.getBoundingClientRect().height;
     const drop = height - right.getBoundingClientRect().height;

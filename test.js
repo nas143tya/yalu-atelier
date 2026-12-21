@@ -48,7 +48,7 @@ for (const page of pages) {
       assert(el.hasAttribute("alt"));
     } else counts.links++;
     if (href.startsWith("#")) assert(doc.querySelector(href));
-    else if (!href.includes(":")) assert(fs.existsSync("dist/" + href), href);
+    else if (!href.includes(":")) assert(fs.existsSync("dist/" + href.split("?")[0]), href);
   }
   if (doc.querySelector(".request-form")) counts.forms++;
   w.close();
