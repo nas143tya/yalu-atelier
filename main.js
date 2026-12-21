@@ -701,6 +701,51 @@ if ("IntersectionObserver" in window && Element.prototype.animate && !reducedMot
   });
   document.querySelectorAll(".rows > div, .tiles img, .triptych img, .pair img, .team-action img, " + ".cards a, .next-project > a, .four > div, .reviews figure, .duo > *").forEach(item => reveal.observe(item));
 }
+
+// Reverse the diagonal within the available space, without moving the grid.
+const diagonal = document.querySelector(".triptych.wide");
+if (diagonal) {
+  const left = diagonal.firstElementChild;
+  const right = diagonal.lastElementChild;
+  let frame = 0;
+  function updateDiagonal() {
+    frame = 0;
+    if (reducedMotion?.matches) {
+      left.style.removeProperty("transform");
+      right.style.removeProperty("transform");
+      return;
+    }
+    const {
+      top,
+      height
+    } = diagonal.getBoundingClientRect();
+    const visible = window.innerHeight - header.offsetHeight;
+    // Start once the upper part enters, finish before the row leaves.
+    const distance = visible + height;
+    const progress = (window.innerHeight - top) / distance;
+    const t = Math.max(0, Math.min(1, (progress - 0.2) / 0.6));
+    const eased = t * t * (3 - 2 * t);
+    const rise = height - left.getBoundingClientRect().height;
+    const drop = height - right.getBoundingClientRect().height;
+    left.style.transform = `translateY(${-rise * eased}px)`;
+    right.style.transform = `translateY(${drop * eased}px)`;
+  }
+  function scheduleDiagonal() {
+    if (!frame) frame = requestAnimationFrame(updateDiagonal);
+  }
+  window.addEventListener("scroll", scheduleDiagonal, {
+    passive: true
+  });
+  window.addEventListener("resize", scheduleDiagonal);
+  window.addEventListener("pageshow", scheduleDiagonal);
+  reducedMotion?.addEventListener?.("change", scheduleDiagonal);
+  if ("ResizeObserver" in window) {
+    const resize = new ResizeObserver(scheduleDiagonal);
+    resize.observe(diagonal);
+    resize.observe(header);
+  }
+  scheduleDiagonal();
+}
 })();
 
 /******/ })()
