@@ -1,9 +1,57 @@
 /******/ (() => { // webpackBootstrap
-/******/ 	"use strict";
-/******/ 	// The require scope
-/******/ 	var __webpack_require__ = {};
+/******/ 	var __webpack_modules__ = ({
+
+/***/ 734
+(module) {
+
+// Apply to plain copy only, before the browser lays out lines.
+const shortWords =
+  /(?<=^|[\s(«„“—])(в|во|у|к|ко|о|об|обо|от|ото|с|со|по|под|подо|над|надо|за|из|из-за|из-под|до|для|про|при|без|на|перед|передо|между|через|после|около|возле|ради|среди|вокруг|вместо|вдоль|кроме|сквозь|вне|и|а|но|не|или) +(?=\S)/giu;
+
+module.exports = function typography(text) {
+  return text?.replace(shortWords, "$1\u00a0");
+};
+
+
+/***/ }
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	var __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		var module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
 /******/ 	
 /************************************************************************/
+/******/ 	/* webpack/runtime/compat get default export */
+/******/ 	// getDefaultExport function for compatibility with non-harmony modules
+/******/ 	__webpack_require__.n = (module) => {
+/******/ 		var getter = module && module.__esModule ?
+/******/ 			() => (module['default']) :
+/******/ 			() => (module);
+/******/ 		__webpack_require__.d(getter, { a: getter });
+/******/ 		return getter;
+/******/ 	};
+/******/ 	
 /******/ 	/* webpack/runtime/concatenation wrap */
 /******/ 	// wrap a concatenated module body as a lazy, memoized accessor; mod is
 /******/ 	// set before the body runs so re-entrant calls (require cycles) observe
@@ -21,7 +69,23 @@
 /******/ 		};
 /******/ 	};
 /******/ 	
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	// define getter/value functions for harmony exports
+/******/ 	__webpack_require__.d = (exports, definition) => {
+/******/ 		for(var key in definition) {
+/******/ 			if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 			}
+/******/ 		}
+/******/ 	};
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop));
+/******/ 	
 /************************************************************************/
+// This entry needs to be wrapped in an IIFE because it needs to be in strict mode.
+(() => {
+"use strict";
 
 // MODULE: ./node_modules/react-dom/cjs/react-dom.production.min.js
 var react_dom_production_min_namespaceFn = /*#__PURE__*/__webpack_require__.cw((__unused_webpack_module, exports) => {
@@ -475,6 +539,9 @@ if (true) {
 
 });
 
+// EXTERNAL MODULE: ./src/typography.js
+var typography = __webpack_require__(734);
+var typography_default = /*#__PURE__*/__webpack_require__.n(typography);
 ;// ./node_modules/react-dom/index.js
 react_dom_namespaceFn();
 
@@ -485,6 +552,7 @@ react_namespaceFn();
 client_namespaceFn();
 
 ;// ./src/main.jsx
+
 
 
 
@@ -521,21 +589,21 @@ function RequestForm() {
   }), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("span", {
     role: "alert",
     id: key + "Error"
-  }, errors[key])))), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("label", {
+  }, typography_default()(errors[key]))))), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("label", {
     className: "consent"
   }, /*#__PURE__*/(react_production_min_namespaceFn().createElement)("input", {
     type: "checkbox",
     name: "consent",
     required: true,
     "aria-describedby": "consentError"
-  }), "\u042F \u0434\u0430\u044E \u0441\u043E\u0433\u043B\u0430\u0441\u0438\u0435 \u043D\u0430 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443 \u043F\u0435\u0440\u0441\u043E\u043D\u0430\u043B\u044C\u043D\u044B\u0445 \u0434\u0430\u043D\u043D\u044B\u0445 *"), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("span", {
+  }), typography_default()("Я даю согласие на обработку персональных данных *")), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("span", {
     id: "consentError",
     role: "alert"
-  }, errors.consent), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("div", {
+  }, typography_default()(errors.consent)), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("div", {
     className: "form-docs"
   }, /*#__PURE__*/(react_production_min_namespaceFn().createElement)("span", null, "\u0422\u0435\u043A\u0441\u0442 \u0441\u043E\u0433\u043B\u0430\u0441\u0438\u044F"), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("span", null, "\u041F\u043E\u043B\u0438\u0442\u0438\u043A\u0430 \u043A\u043E\u043D\u0444\u0438\u0434\u0435\u043D\u0446\u0438\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u0438")), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("button", {
     className: "link"
-  }, "\u0420\u0430\u0441\u0441\u043A\u0430\u0437\u0430\u0442\u044C \u043E \u043F\u0440\u043E\u0435\u043A\u0442\u0435\u3000\u2192"));
+  }, typography_default()("Рассказать о проекте　→")));
 }
 document.querySelectorAll(".request-form").forEach(el => (0,react_dom_production_min_namespaceFn().flushSync)(() => (0,client_namespaceFn().H)(el).render(/*#__PURE__*/(react_production_min_namespaceFn().createElement)(RequestForm, null))));
 const menu = document.querySelector("#menu");
@@ -559,7 +627,7 @@ if (slide) {
     i = (i + 1) % 4;
     const [pic, title] = items[i];
     slide.querySelector("img").src = "assets/" + pic + ".webp";
-    slide.querySelector("span").textContent = "0" + (i + 1) + "　/　04　　 " + title;
+    slide.querySelector("span").textContent = "0" + (i + 1) + "　/　04　　 " + typography_default()(title);
   };
 }
 document.querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => {
@@ -660,5 +728,7 @@ function transitionCover(event, activation) {
 }
 window.addEventListener("pageswap", event => transitionCover(event, event.activation));
 window.addEventListener("pagereveal", event => transitionCover(event, window.navigation?.activation));
+})();
+
 /******/ })()
 ;
