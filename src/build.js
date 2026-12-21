@@ -1,3 +1,4 @@
+const typography = require("./typography");
 const fs = require("fs"),
   data = require("./content.json");
 fs.mkdirSync("dist", { recursive: true });
@@ -13,7 +14,7 @@ for (const family of ["inter", "cormorant-garamond"]) {
 // Convert only the layout sheet to rem. Mobile and accessibility rules stay independent.
 const layout = fs.readFileSync("src/layout.css", "utf8")
   .replace(/(\d+(?:\.\d+)?)px/g, (_, value) => value / 16 + "rem");
-fs.writeFileSync("dist/style.css", fs.readFileSync("src/style.css", "utf8") + "\n" + layout);
+fs.writeFileSync("dist/style.css", fs.readFileSync("src/style.css", "utf8") + "\n" + layout + "\n" + fs.readFileSync("src/adaptive.css", "utf8"));
 const html = (s, ...a) =>
   s.reduce(
     (out, part, i) =>
@@ -239,7 +240,7 @@ function home() {
 function wedding(i, t, p) {
   const single = i === 17;
   const [titleSize, firstLine, descriptionWidth] = [
-    [148, 2, 400], [148, 2, 370], [120, 1, 367], [148, 2, 394], [148, 2, 353], [132, 1, 341],
+    [148, 2, 400], [148, 2, 370], [120, 1, 367], [148, 2, 394], [148, 1, 353], [132, 1, 341],
     [139, 1, 431], [148, 1, 382], [148, 1, 311], [116, 2, 361], [134, 1, 345], [148, 2, 445],
   ][i - 10];
   const words = t[1].split(" ");
@@ -510,5 +511,7 @@ names.forEach((slug, i) => {
         </footer>
       </body>
     </html>`;
-  fs.writeFileSync("dist/" + slug + ".html", out);
+  // Keep markup, attributes and asset paths intact.
+  const pageHtml = out.replace(/>([^<>]+)</gu, (_, copy) => ">" + typography(copy) + "<");
+  fs.writeFileSync("dist/" + slug + ".html", pageHtml);
 });

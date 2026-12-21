@@ -6,6 +6,10 @@ assert.equal(
     .length,
   4,
 );
+const typography = require("./src/typography");
+assert.equal(typography("На площадке и в зале"), "На\u00a0площадке и\u00a0в\u00a0зале");
+assert.equal(typography("Сад под стеклом"), "Сад под\u00a0стеклом");
+assert.equal(typography("Проекты, команда"), "Проекты, команда");
 const pages = fs.readdirSync("dist").filter((x) => x.endsWith(".html"));
 assert.equal(pages.length, 21);
 let counts = { images: 0, forms: 0, links: 0 };
@@ -31,6 +35,10 @@ for (const page of pages) {
     assert.equal(count(".solution img"), 2, page);
     assert.equal(count(".triptych img"), 3, page);
     assert.equal(count(".tiles img"), ({"project-7.html": 6, "project-9.html": 5})[page] ?? 7, page);
+  }
+  for (const br of doc.querySelectorAll("main br")) {
+    const before = br.previousSibling?.textContent.trim() ?? "";
+    assert(!/(^|\s)(в|на|от|под|к|по|для|из|у|с|о|до|за|над|об|через)$/iu.test(before), page + ": " + before);
   }
   assert(!doc.body.innerHTML.includes("undefined"));
   for (const el of doc.querySelectorAll("a,img,script,link")) {

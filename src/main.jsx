@@ -1,3 +1,4 @@
+import typography from "./typography";
 import { flushSync } from "react-dom";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -40,7 +41,7 @@ function RequestForm() {
               aria-describedby={key + "Error"}
             />
             <span role="alert" id={key + "Error"}>
-              {errors[key]}
+              {typography(errors[key])}
             </span>
           </label>
         ))}
@@ -52,16 +53,16 @@ function RequestForm() {
           required
           aria-describedby="consentError"
         />
-        Я даю согласие на обработку персональных данных *
+        {typography("Я даю согласие на обработку персональных данных *")}
       </label>
       <span id="consentError" role="alert">
-        {errors.consent}
+        {typography(errors.consent)}
       </span>
       <div className="form-docs">
         <span>Текст согласия</span>
         <span>Политика конфиденциальности</span>
       </div>
-      <button className="link">Рассказать о проекте　→</button>
+      <button className="link">{typography("Рассказать о проекте　→")}</button>
     </form>
   );
 }
@@ -95,7 +96,7 @@ if (slide) {
     const [pic, title] = items[i];
     slide.querySelector("img").src = "assets/" + pic + ".webp";
     slide.querySelector("span").textContent =
-      "0" + (i + 1) + "　/　04　　 " + title;
+      "0" + (i + 1) + "　/　04　　 " + typography(title);
   };
 }
 document.querySelectorAll("details").forEach((d) =>
