@@ -1,23 +1,8 @@
-# YALU · ателье событий
+# YALU
 
-[Открыть сайт YALU](https://nas143tya.github.io/yalu-atelier/) · [Форма на React](https://nas143tya.github.io/yalu-atelier/request.html)
+[Открыть сайт YALU](https://nas143tya.github.io/yalu-atelier/) / [Макет Figma](https://www.figma.com/design/IKgPTCuAdFLgRhDDK4Y7aU/?node-id=296-348)
 
-Учебный проект Школы дизайна НИУ ВШЭ. Помогает паре выбрать стиль оформления, понять порядок работ и бюджет, затем перейти к обсуждению проекта.
-
-[Макет Figma](https://www.figma.com/design/IKgPTCuAdFLgRhDDK4Y7aU/?node-id=296-348) · [Материалы курса](https://syrovcreate.ru)
-
-## Запуск
-
-В корне проекта с Node.js 24 и npm выполните
-```
-npm ci
-npm run build
-npm test
-npm start
-```
-Последняя команда использует Python 3 и открывает сервер на http://localhost:8080. Для показа можно отдельно открыть dist/index.html после сборки.
-
-21 страница. Главная, каталог, 12 свадеб, процесс, история, команда, контакты, заявка, результат и 404. Отдельный дублирующий шаблон первой свадьбы в каталог не включён.
+21 страница. Главная, каталог, 12 свадеб, процесс, история, команда, контакты, заявка, результат и 404
 
 ## Как устроен проект
 
