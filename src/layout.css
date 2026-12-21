@@ -381,7 +381,7 @@ summary {
     aspect-ratio: 560/620;
   }
   .triptych.wide {
-    grid-template-columns: 570px 732px 570px;
+    grid-template-columns: 570fr 732fr 570fr;
     height: 1190px;
     align-items: start;
   }
@@ -449,7 +449,7 @@ summary {
   }
   .next-project {
     margin-right: 0;
-    grid-template-columns: 936px 860px;
+    grid-template-columns: 936fr 860fr;
     gap: 24px;
   }
   .next-project img {
