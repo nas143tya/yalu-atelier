@@ -601,7 +601,11 @@ function RequestForm() {
     role: "alert"
   }, typography_default()(errors.consent)), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("div", {
     className: "form-docs"
-  }, /*#__PURE__*/(react_production_min_namespaceFn().createElement)("span", null, "\u0422\u0435\u043A\u0441\u0442 \u0441\u043E\u0433\u043B\u0430\u0441\u0438\u044F"), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("span", null, "\u041F\u043E\u043B\u0438\u0442\u0438\u043A\u0430 \u043A\u043E\u043D\u0444\u0438\u0434\u0435\u043D\u0446\u0438\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u0438")), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("button", {
+  }, /*#__PURE__*/(react_production_min_namespaceFn().createElement)("a", {
+    href: "404.html"
+  }, "\u0422\u0435\u043A\u0441\u0442 \u0441\u043E\u0433\u043B\u0430\u0441\u0438\u044F"), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("a", {
+    href: "404.html"
+  }, "\u041F\u043E\u043B\u0438\u0442\u0438\u043A\u0430 \u043A\u043E\u043D\u0444\u0438\u0434\u0435\u043D\u0446\u0438\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u0438")), /*#__PURE__*/(react_production_min_namespaceFn().createElement)("button", {
     className: "link"
   }, typography_default()("Рассказать о проекте　→")));
 }
@@ -628,17 +632,6 @@ document.addEventListener("keydown", e => {
     menu.focus();
   }
 });
-const slide = document.querySelector("#slide");
-if (slide) {
-  const items = [[1, "Камерный ужин"], [45, "Флористика"], [92, "Ужин под сводами"], [26, "Сервировка"]];
-  let i = 0;
-  slide.onclick = () => {
-    i = (i + 1) % 4;
-    const [pic, title] = items[i];
-    slide.querySelector("img").src = "assets/" + pic + ".webp";
-    slide.querySelector("span").textContent = "0" + (i + 1) + "　/　04　　 " + typography_default()(title);
-  };
-}
 document.querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => {
   if (d.open && !d.closest(".briefing")) d.parentElement.querySelectorAll("details").forEach(other => {
     if (d !== other) other.open = false;
@@ -699,52 +692,7 @@ if ("IntersectionObserver" in window && Element.prototype.animate && !reducedMot
       });
     }
   });
-  document.querySelectorAll(".rows > div, .tiles img, .triptych img, .pair img, .team-action img, " + ".cards a, .next-project > a, .four > div, .reviews figure, .duo > *").forEach(item => reveal.observe(item));
-}
-
-// Reverse the diagonal within the available space, without moving the grid.
-const diagonal = document.querySelector(".triptych.wide");
-if (diagonal) {
-  const left = diagonal.firstElementChild;
-  const right = diagonal.lastElementChild;
-  let frame = 0;
-  function updateDiagonal() {
-    frame = 0;
-    if (reducedMotion?.matches) {
-      left.style.removeProperty("transform");
-      right.style.removeProperty("transform");
-      return;
-    }
-    const {
-      top,
-      height
-    } = diagonal.getBoundingClientRect();
-    const visible = window.innerHeight - header.offsetHeight;
-    // Complete the reversal while the upper edges are still visible.
-    const start = header.offsetHeight + visible * 0.8;
-    const distance = Math.max(1, visible * 0.75);
-    const t = Math.max(0, Math.min(1, (start - top) / distance));
-    const eased = t * t * (3 - 2 * t);
-    const rise = height - left.getBoundingClientRect().height;
-    const drop = height - right.getBoundingClientRect().height;
-    left.style.transform = `translateY(${-rise * eased}px)`;
-    right.style.transform = `translateY(${drop * eased}px)`;
-  }
-  function scheduleDiagonal() {
-    if (!frame) frame = requestAnimationFrame(updateDiagonal);
-  }
-  window.addEventListener("scroll", scheduleDiagonal, {
-    passive: true
-  });
-  window.addEventListener("resize", scheduleDiagonal);
-  window.addEventListener("pageshow", scheduleDiagonal);
-  reducedMotion?.addEventListener?.("change", scheduleDiagonal);
-  if ("ResizeObserver" in window) {
-    const resize = new ResizeObserver(scheduleDiagonal);
-    resize.observe(diagonal);
-    resize.observe(header);
-  }
-  scheduleDiagonal();
+  document.querySelectorAll(".index .rows > div, .team .rows > div, .tiles img").forEach(item => reveal.observe(item));
 }
 })();
 
