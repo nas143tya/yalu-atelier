@@ -81,7 +81,8 @@ async function test() {
     "false",
   );
   doc.querySelector("#slide").click();
-  assert(doc.querySelector("#slide span").textContent.includes("02"));
+  assert.equal(doc.querySelector("#slide img").getAttribute("src"), "assets/1.webp");
+  assert.equal(doc.querySelector("#slide").tagName, "DIV");
   doc.querySelectorAll("summary")[1].click();
   await wait();
   assert.equal(doc.querySelectorAll("details[open]").length, 1);
@@ -96,7 +97,7 @@ async function test() {
   f.querySelector("button").click();
   await wait();
   assert.equal(w.destination, "thanks.html");
-  console.log("Menu, slider, accordion, form OK");
+  console.log("Menu, static hero, accordion, form OK");
   w.close();
 }
 test();

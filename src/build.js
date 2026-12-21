@@ -74,7 +74,7 @@ const logo =
   '<a class="logo" href="index.html"><img src="assets/logo.svg" alt="YALU"></a>';
 const phone =
   '<a href="tel:+79200428488">+7 (920) 042-84-88</a>';
-const socials = '<a href="https://t.me/yalu_florals">Канал в Telegram ↗</a><a href="https://vk.ru/club211249933">ВКонтакте ↗</a>';
+const socials = '<a href="https://t.me/yalu_florals" target="_blank" rel="noopener noreferrer">Канал в Telegram ↗</a><a href="https://vk.ru/club211249933" target="_blank" rel="noopener noreferrer">ВКонтакте ↗</a>';
 const contacts = phone + socials;
 const h = data[0].text,
   steps = data[3].text;
@@ -144,10 +144,10 @@ function home() {
       </div>
       <div class="intro">
         <h1>Оформляем события,<br /><i>в которых есть идея</i></h1>
-        <button id="slide" aria-label="Следующая фотография">
-          <span aria-live="polite">01　/　04　　 Камерный ужин</span
+        <div id="slide">
+          <span>Свадьба　/　Цвточная нежность</span
           >${img(1, "", true)}
-        </button>
+        </div>
         <div class="tags">
           ${h.slice(7, 12).map((s, i) => '<a href="' + (i === 0 ? "catalog.html" : i === 3 ? "request.html" : "#services") + '">' + s + "</a>")}
         </div>
@@ -483,7 +483,7 @@ names.forEach((slug, i) => {
         <title>${label[i]} — YALU, ателье событий</title>
         <link rel="icon" type="image/svg+xml" href="assets/favicon-y.svg" />
         <link rel="stylesheet" href="style.css" />
-        <script defer src="main.js?v=diagonal-2"></script>
+        <script defer src="main.js?v=static-hero-3"></script>
       </head>
       <body class="${slug}">
         <a class="skip" href="#main">К содержанию</a>
@@ -499,14 +499,14 @@ names.forEach((slug, i) => {
         </header>
         <main id="main">${page(i)}</main>
         <footer>
-          <div class="foot-top">${phone}<nav>${nav(false)}</nav></div>
+          <div class="foot-top"><span>+7 (920) 042-84-88</span><nav>${nav(false)}</nav></div>
           <div class="foot">
             <div>${socials}</div>
             ${logo}
             <small class="legal">
               <span>${h[72]}</span>
-              <span>${h[73]}</span>
-              <span>${h[74]}</span>
+              <a href="404.html">${h[73]}</a>
+              <a href="404.html">${h[74]}</a>
             </small>
           </div>
         </footer>

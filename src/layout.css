@@ -545,7 +545,7 @@ summary {
     margin-top: 22px;
   }
   .process .columns {
-    margin-right: 40px;
+    margin-right: var(--edge);
     grid-template-columns: 728px 1fr;
     gap: 24px;
   }
@@ -558,9 +558,10 @@ summary {
     margin-top: -10px;
   }
   .process .photos {
-    gap: 24px 4px;
+    gap: 24px;
+    grid-template-columns: minmax(0, 240fr) minmax(0, 784fr);
     margin-top: 14px;
-    aspect-ratio: 1028/882;
+    aspect-ratio: 1048/882;
   }
   .process .split:not(.wide) {
     grid-template-columns: 725px 971px;
@@ -618,7 +619,7 @@ summary {
     max-width: 501px;
   }
   .finish {
-    margin-top: 24px;
+    margin-top: var(--space);
   }
   .finish img {
     aspect-ratio: 1720/952;

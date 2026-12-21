@@ -557,3 +557,6 @@ main .link {
     justify-self: start;
   }
 }
+
+/* Document links use the same spacing as the original footer labels. */
+.foot .legal a { margin: 0; }
