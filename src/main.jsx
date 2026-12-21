@@ -69,10 +69,17 @@ function RequestForm() {
 document
   .querySelectorAll(".request-form")
   .forEach((el) => flushSync(() => createRoot(el).render(<RequestForm />)));
+const header = document.querySelector("header");
+if (document.body.classList.contains("index")) {
+  const syncHeader = () => header.classList.toggle("scrolled", window.scrollY > 0);
+  syncHeader();
+  window.addEventListener("scroll", syncHeader, { passive: true });
+  window.addEventListener("pageshow", syncHeader);
+}
 const menu = document.querySelector("#menu");
 function toggle(open) {
   menu.setAttribute("aria-expanded", open);
-  document.querySelector("header").classList.toggle("open", open);
+  header.classList.toggle("open", open);
   menu.textContent = open ? "Закрыть" : "Меню";
 }
 menu.onclick = () => toggle(menu.getAttribute("aria-expanded") !== "true");
@@ -127,27 +134,6 @@ if (stageList) {
   }
 }
 
-// Keep each photo and its description on the same animation timeline.
-if (
-  "IntersectionObserver" in window &&
-  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries)
-        if (entry.isIntersecting) {
-          entry.target.classList.add("shown");
-          observer.unobserve(entry.target);
-        }
-    },
-    { threshold: 0.12 },
-  );
-  document.querySelectorAll(".rows > div").forEach((row) => {
-    row.classList.add("reveal");
-    observer.observe(row);
-  });
-}
-
 document.querySelectorAll(".reviews .read-more").forEach((button) => {
   const quote = document.getElementById(button.getAttribute("aria-controls"));
   quote.classList.add("excerpt");
@@ -160,41 +146,26 @@ document.querySelectorAll(".reviews .read-more").forEach((button) => {
   });
 });
 
-// Open photographs from the centre as they enter the page. The underlying
-// images are always visible if motion or the animation API is unavailable.
+// Fade each group once. Leave the initial viewport and focused controls visible.
 const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-if ("IntersectionObserver" in window && Element.prototype.animate) {
+if ("IntersectionObserver" in window && Element.prototype.animate && !reducedMotion?.matches) {
+  const pending = new WeakSet();
   const reveal = new IntersectionObserver((entries) => {
-    for (const {target, isIntersecting} of entries) {
-      if (!isIntersecting) continue;
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) {
+        pending.add(target);
+        continue;
+      }
       reveal.unobserve(target);
-      if (reducedMotion?.matches) continue;
-      const order = [...target.parentElement.children].indexOf(target);
-      target.animate([
-        {clipPath: "inset(0 44%)", opacity: 0.1},
-        {clipPath: "inset(0 0%)", opacity: 1}
-      ], {duration: 850, delay: (order % 3) * 80, fill: "backwards",
-          easing: "cubic-bezier(.19,.72,.24,1)"});
+      if (!pending.has(target) || reducedMotion?.matches || target.matches(":focus-within")) continue;
+      target.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 800,
+        easing: "ease-out",
+      });
     }
-  }, {threshold: 0.08});
-  document.querySelectorAll(".tiles img, .triptych img, .pair img, .team-action img")
-    .forEach(img => reveal.observe(img));
+  });
+  document.querySelectorAll(
+    ".rows > div, .tiles img, .triptych img, .pair img, .team-action img, " +
+    ".cards a, .next-project > a, .four > div, .reviews figure, .duo > *"
+  ).forEach((item) => reveal.observe(item));
 }
-
-// Only the chosen cover participates in the cross-page transition.
-function transitionCover(event, activation) {
-  if (!event.viewTransition || !activation || reducedMotion?.matches) return;
-  const from = activation.from?.url;
-  const to = activation.entry?.url;
-  if (!from || !to) return;
-  const otherPage = event.type === "pageswap" ? to : from;
-  const card = [...document.querySelectorAll(".cards a,.next-project a")]
-    .find(a => a.href === otherPage);
-  const photo = card?.querySelector("img") ||
-    document.querySelector(".project-cover .photos img:last-child");
-  if (!photo) return;
-  photo.style.viewTransitionName = "wedding";
-  event.viewTransition.finished.finally(() => photo.style.removeProperty("view-transition-name"));
-}
-window.addEventListener("pageswap", event => transitionCover(event, event.activation));
-window.addEventListener("pagereveal", event => transitionCover(event, window.navigation?.activation));

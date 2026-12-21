@@ -132,9 +132,14 @@ small + h2 {
 .skip:focus {
   left: 10px;
 }
+html {
+  scroll-padding-top: calc(min(7.3vw, 140px) + 12px);
+}
 header {
   height: max(82px, min(7.3vw, 140px));
-  position: relative;
+  position: sticky;
+  top: 0;
+  background: #faf9f5;
   display: grid;
   align-items: center;
   padding: 0 var(--edge);
@@ -160,7 +165,8 @@ header .logo {
   display: none;
 }
 .index header {
-  position: absolute;
+  position: fixed;
+  background: transparent;
   width: 100%;
   max-width: 1920px;
   top: 0;
@@ -551,12 +557,16 @@ footer nav {
     --gap: 12px;
     --space: 88px;
   }
+  html {
+    scroll-padding-top: 78px;
+  }
   header,
   .index header {
     height: 66px;
     display: flex;
     justify-content: space-between;
-    position: relative;
+    position: sticky;
+    background: #faf9f5;
     margin: 0 0 24px;
   }
   .index header {
@@ -1055,17 +1065,6 @@ p {
     block-size: auto;
     opacity: 1;
   }
-  .rows .reveal {
-    opacity: 0;
-    transform: translateY(22px);
-    transition:
-      opacity 0.8s ease,
-      transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .rows .shown {
-    opacity: 1;
-    transform: none;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .index .cards {
@@ -1086,7 +1085,8 @@ p {
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .index header {
-    position: absolute;
+    position: fixed;
+    background: transparent;
     margin: 0;
     height: 12svh;
   }
@@ -1288,4 +1288,15 @@ p {
   .atelier p br {
     display: initial;
   }
+}
+
+
+/* Keep the original transparent navigation over the first photograph. */
+.index header.scrolled {
+  background: #faf9f5;
+}
+.index header.scrolled .logo,
+.index header.scrolled nav a:nth-child(-n + 5) {
+  color: #251f19;
+  text-shadow: none;
 }
